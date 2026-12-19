@@ -1,0 +1,23 @@
+name: Fix source placeholders
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix placeholders
+        run: |
+          python3 -c "
+          for f in ['app/src/main/AndroidManifest.xml', 'app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt']:
+              c = open(f).read()
+              c = c.replace(chr(35)+'LT'+chr(35), chr(60))
+              c = c.replace(chr(35)+'GT'+chr(35), chr(62))
+              open(f, 'w').write(c)
+          "
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/src/main/AndroidManifest.xml app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt
+          git commit -m 'Fix source placeholders'
+          git push

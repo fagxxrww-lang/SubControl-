@@ -1,1 +1,19 @@
-0123456789&lt;0123456789&gt;0123456789
+#LT#?xml version="1.0" encoding="utf-8"?#GT#
+#LT#manifest xmlns:android="http://schemas.android.com/apk/res/android"#GT;
+
+    #LT#application
+        android:allowBackup="true"
+        android:label="SubControl Saver"
+        android:theme="@android:style/Theme.Material.NoActionBar"#GT;
+
+        #LT#activity
+            android:name=".MainActivity"
+            android:exported="true"#GT;
+            #LT#intent-filter#GT;
+                #LT#action android:name="android.intent.action.MAIN" /#GT;
+                #LT#category android:name="android.intent.category.LAUNCHER" /#GT;
+            #LT#/intent-filter#GT;
+        #LT#/activity#GT;
+    #LT#/application#GT;
+
+#LT#/manifest#GT;

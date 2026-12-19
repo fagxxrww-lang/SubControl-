@@ -10,8 +10,13 @@ jobs:
       - name: Fix placeholders
         run: |
           python3 -c "
+          import html
           for f in ['app/src/main/AndroidManifest.xml', 'app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt']:
               c = open(f).read()
+              if 'AndroidManifest' in f:
+                  c = html.unescape(c)
+              c = c.replace(chr(35)+'LT'+chr(59), chr(60))
+              c = c.replace(chr(35)+'GT'+chr(59), chr(62))
               c = c.replace(chr(35)+'LT'+chr(35), chr(60))
               c = c.replace(chr(35)+'GT'+chr(35), chr(62))
               open(f, 'w').write(c)

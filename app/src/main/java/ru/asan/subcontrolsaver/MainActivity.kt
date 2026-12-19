@@ -40,8 +40,8 @@ class Store(context: Context) {
 
     private val prefs = context.getSharedPreferences("subcontrol_saver", Context.MODE_PRIVATE)
 
-    private fun load(key: String): ArrayList#LT;Item#GT; {
-        val result = ArrayList#LT;Item#GT;()
+    private fun load(key: String): ArrayList<Item> {
+        val result = ArrayList<Item>()
         val raw = prefs.getString(key, "")
         if (!raw.isNullOrEmpty()) {
             val array = JSONArray(raw)
@@ -53,7 +53,7 @@ class Store(context: Context) {
         return result
     }
 
-    private fun save(key: String, list: List#LT;Item#GT;) {
+    private fun save(key: String, list: List<Item>) {
         val array = JSONArray()
         for (item in list) {
             val obj = JSONObject()
@@ -87,7 +87,7 @@ class Store(context: Context) {
     val expenseTotal: Int
         get() {
             var sum = 0
-            for (o in ops) if (o.amount #LT; 0) sum += -o.amount
+            for (o in ops) if (o.amount < 0) sum += -o.amount
             return sum
         }
 
@@ -107,7 +107,7 @@ class Store(context: Context) {
     }
 
     fun removeSub(index: Int) {
-        if (index >= 0 && index #LT; subs.size) {
+        if (index >= 0 && index < subs.size) {
             subs.removeAt(index)
             save("subs", subs)
         }

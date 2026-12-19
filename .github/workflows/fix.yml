@@ -7,22 +7,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix placeholders
+      - name: Fix placeholders and create resources
         run: |
           python3 -c "
-          import html
+          import html, os
+          LT = chr(60)
+          GT = chr(62)
           for f in ['app/src/main/AndroidManifest.xml', 'app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt']:
               c = open(f).read()
               if 'AndroidManifest' in f:
                   c = html.unescape(c)
-              c = c.replace(chr(35)+'LT'+chr(59), chr(60))
-              c = c.replace(chr(35)+'GT'+chr(59), chr(62))
-              c = c.replace(chr(35)+'LT'+chr(35), chr(60))
-              c = c.replace(chr(35)+'GT'+chr(35), chr(62))
+              c = c.replace(chr(35)+'LT'+chr(59), LT)
+              c = c.replace(chr(35)+'GT'+chr(59), GT)
+              c = c.replace(chr(35)+'LT'+chr(35), LT)
+              c = c.replace(chr(35)+'GT'+chr(35), GT)
               open(f, 'w').write(c)
+          os.makedirs('app/src/main/res/values', exist_ok=True)
+          strings_path = 'app/src/main/res/values/strings.xml'
+          if not os.path.exists(strings_path):
+              with open(strings_path, 'w') as f:
+                  f.write(LT + '?xml version=\"1.0\" encoding=\"utf-8\"?' + GT + chr(10))
+                  f.write(LT + 'resources' + GT + chr(10))
+                  f.write('    ' + LT + 'string name=\"app_name\"' + GT + 'SubControl Saver' + LT + '/string' + GT + chr(10))
+                  f.write(LT + '/resources' + GT + chr(10))
+          themes_path = 'app/src/main/res/values/themes.xml'
+          if not os.path.exists(themes_path):
+              with open(themes_path, 'w') as f:
+                  f.write(LT + '?xml version=\"1.0\" encoding=\"utf-8\"?' + GT + chr(10))
+                  f.write(LT + 'resources' + GT + chr(10))
+                  f.write('    ' + LT + 'style name=\"Theme.SubControlSaver\" parent=\"Theme.Material3.DayNight.NoActionBar\"' + GT + chr(10))
+                  f.write('    ' + LT + '/style' + GT + chr(10))
+                  f.write(LT + '/resources' + GT + chr(10))
           "
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add app/src/main/AndroidManifest.xml app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt
-          git commit -m 'Fix source placeholders'
+          git add app/src/main/AndroidManifest.xml app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt app/src/main/res/values/strings.xml app/src/main/res/values/themes.xml
+          git diff --cached --quiet || git commit -m 'Fix source placeholders and create resources'
           git push

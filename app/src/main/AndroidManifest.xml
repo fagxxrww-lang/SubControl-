@@ -1,19 +1,19 @@
-#LT#?xml version="1.0" encoding="utf-8"?#GT#
-#LT#manifest xmlns:android="http://schemas.android.com/apk/res/android"#GT;
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"#GT;
 
-    #LT#application
+    <application
         android:allowBackup="true"
         android:label="SubControl Saver"
         android:theme="@android:style/Theme.Material.NoActionBar"#GT;
 
-        #LT#activity
+        <activity
             android:name=".MainActivity"
             android:exported="true"#GT;
-            #LT#intent-filter#GT;
-                #LT#action android:name="android.intent.action.MAIN" /#GT;
-                #LT#category android:name="android.intent.category.LAUNCHER" /#GT;
-            #LT#/intent-filter#GT;
-        #LT#/activity#GT;
-    #LT#/application#GT;
+            <intent-filter#GT;
+                <action android:name="android.intent.action.MAIN" /#GT;
+                <category android:name="android.intent.category.LAUNCHER" /#GT;
+            </intent-filter#GT;
+        </activity#GT;
+    </application#GT;
 
-#LT#/manifest#GT;
+</manifest#GT;

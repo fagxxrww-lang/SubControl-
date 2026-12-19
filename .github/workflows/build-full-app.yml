@@ -1,0 +1,63 @@
+name: Build full SubControl Saver
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+ - uses: actions/checkout@v4
+
+ - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+ - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+ - name: Setup Android SDK
+        run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
+          SDKMANAGER=$(find $ANDROID_HOME/cmdline-tools -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "sdkmanager found at: $SDKMANAGER"
+          yes | $SDKMANAGER --licenses 2>/dev/null || true
+          yes | $SDKMANAGER "platforms;android-35" "build-tools;35.0.0" || true
+
+ - name: Write complete Kotlin app source
+        run: |
+          python3 - &lt;&lt;'PYCODE'
+          import base64, gzip
+          from pathlib import Path
+ encoded = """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"""
+          target = Path("app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(gzip.decompress(base64.b64decode(encoded)))
+          print(f"Wrote {target}: {target.stat().st_size} bytes")
+          PYCODE
+
+ - name: Commit completed app source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/java/ru/asan/subcontrolsaver/MainActivity.kt
+          git commit -m "Complete SubControl Saver features" || true
+          git push
+
+ - name: Assemble debug APK
+        run: gradle assembleDebug
+
+ - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SubControlSaver-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
